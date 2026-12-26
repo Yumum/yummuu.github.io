@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Drawer entry actions — optional hyperlinks + QR codes for each work / note
+   item. Rendered from `links` and `qrs` arrays in js/content.js; when both are
+   empty nothing is added (so the current handoff layout stays untouched).
+   ========================================================================== */
+
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 18px;
+  margin-top: 18px;
+}
+
+.entry-links {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.entry-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 13px 7px 15px;
+  border: 1px solid color-mix(in srgb, var(--c-warm-line) 42%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c-warm) 5%, transparent);
+  color: var(--paper-warm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-2);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.035em;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.entry-link svg {
+  flex: none;
+  opacity: 0.86;
+  transition: transform var(--dur) var(--ease);
+}
+
+.entry-link:hover {
+  border-color: color-mix(in srgb, var(--c-warm) 72%, transparent);
+  background: color-mix(in srgb, var(--c-warm) 11%, transparent);
+  color: var(--paper-bright);
+}
+
+.entry-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.entry-link:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+
+.entry-link:active {
+  transform: translateY(1px);
+}
+
+.entry-qrs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-qr {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 7px;
+  width: 132px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.entry-qr__frame,
+.entry-qr__link {
+  display: block;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--paper-bright);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--c-line) 20%, transparent),
+    0 16px 30px -20px color-mix(in srgb, var(--c-black) 82%, transparent);
+  line-height: 0;
+}
+
+.entry-qr__link {
+  text-decoration: none;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.entry-qr__link:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--c-warm) 42%, transparent),
+    0 20px 34px -20px color-mix(in srgb, var(--c-black) 86%, transparent);
+}
+
+.entry-qr__link:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+
+.entry-qr__img {
+  display: block;
+  width: 116px;
+  height: 116px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--paper-bright);
+  object-fit: contain;
+}
+
+/* Shown only when a configured QR file cannot be loaded. */
+.entry-qr__fallback {
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  padding: 12px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.entry-qr__caption {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-1);
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: 0.015em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .entry-actions {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .entry-qrs {
+    gap: 10px;
+  }
+}

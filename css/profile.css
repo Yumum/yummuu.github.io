@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Profile card refinements — 2026-12-20
+   1. The person's name is typed out like the intro (CSS-driven ghost width,
+      no duplicated text in the DOM, no layout shift while typing).
+   2. Desktop + tablet: a wider, more transparent glass card.
+   ========================================================================== */
+
+/* ---- Name typewriter ----------------------------------------------------- */
+.profile__name {
+  display: inline-grid;
+  align-items: baseline;
+}
+
+/* Invisible exact-width copy reserves the final name width. It is generated
+   from data-name by CSS, so textContent/selection stay clean. */
+.profile__name::before {
+  content: attr(data-name);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.profile__name-live {
+  grid-area: 1 / 1;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.profile__name-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.82em;
+  margin-left: 0.11em;
+  vertical-align: -0.04em;
+  background: var(--warm-bright);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c-warm-hi) 42%, transparent);
+  animation: caret-blink 1.15s steps(1, end) infinite;
+}
+
+.profile__name.is-waiting .profile__name-caret,
+.profile__name.is-done .profile__name-caret,
+.intro.is-waiting .intro__caret,
+.no-js .profile__name-caret,
+.is-reduced .profile__name-caret {
+  display: none;
+}
+
+/* While the name is still being typed, keep the intro line completely quiet
+   (no lone "›" prompt) until its own turn begins. */
+.intro.is-waiting .intro__prompt {
+  visibility: hidden;
+}
+
+/* ---- Wider / more transparent card on desktop + tablet ------------------- */
+@media (min-width: 768px) {
+  .profile {
+    width: clamp(360px, 26vw, 400px);
+  }
+
+  .profile.glass {
+    /* Roughly halves the ink tint: top ~16%, bottom ~28% → 18%, with a softer
+       8px blur so the star chart remains clearly visible through the card. */
+    background:
+      linear-gradient(150deg, color-mix(in srgb, var(--c-glass) 16%, transparent) 0%, color-mix(in srgb, var(--c-glass-2) 5%, transparent) 40%, transparent 68%),
+      linear-gradient(158deg, color-mix(in srgb, var(--c-glass) 28%, transparent), color-mix(in srgb, var(--c-panel-2) 18%, transparent));
+    border-color: color-mix(in srgb, var(--c-line) 17%, transparent);
+    -webkit-backdrop-filter: blur(8px) saturate(112%);
+    backdrop-filter: blur(8px) saturate(112%);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .profile {
+    width: clamp(320px, 31vw, 340px);
+  }
+}

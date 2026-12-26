@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050910">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="李渝林的十二星座个人星图：每个月一个真实星座，星点大小与冷暖由恒星本身决定。">
+  <title>李渝林 · 水瓶座星图</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b14'/%3E%3Cpath d='M32 10l5.2 16.8L54 32l-16.8 5.2L32 54l-5.2-16.8L10 32l16.8-5.2z' fill='%23f0cfa2'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/noto-serif-sc.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/noto-sans-sc.woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/elements.css">
+  <link rel="stylesheet" href="css/zodiac.css">
+  <link rel="stylesheet" href="css/entry-actions.css">
+  <link rel="stylesheet" href="css/filing.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+  <main class="page" id="page" data-layout="wide" data-element="air">
+    <!-- All visual / motion layers are painted here and never receive pointer events. -->
+    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="map-haze" aria-hidden="true"></div>
+
+    <!-- Transparent gesture surface. Sits behind the content, above the canvas. -->
+    <div
+      class="viewport"
+      id="viewport"
+      tabindex="0"
+      role="group"
+      aria-roledescription="可旋转星图"
+      aria-label="水瓶座星图。拖动可向任意方向旋转，滚轮缩放，松手后按惯性滑行并停下，星图不会自动旋转。方向键可小幅旋转，加号和减号缩放，Home 键复位。"
+    ></div>
+
+    <header class="mobile-head" aria-label="站点标识">
+      <span class="mobile-head__brand"><i aria-hidden="true"></i><span data-copy="skipBrand">LI YULIN</span></span>
+      <span class="mobile-head__meta" data-copy="mobileMeta">AQUARIUS / OBS. 02</span>
+    </header>
+
+    <section class="profile glass" id="profile" aria-labelledby="brand-name">
+      <div class="profile__topline">
+        <span class="eyebrow"><i class="eyebrow__mark" aria-hidden="true"></i><span data-copy="constellationName">AQUARIUS</span> <span class="eyebrow__slash">/</span> <span data-copy="constellationAbbr">Aqr</span></span>
+        <span class="eyebrow eyebrow--dim"><span data-copy="archive">观测档案 02</span><span data-copy="archiveSep"> · </span><b class="element-tag" data-copy="elementZh">风象</b></span>
+      </div>
+
+      <div class="profile__title">
+        <h1 class="profile__name is-waiting" id="brand-name" data-name="李渝林" aria-label="李渝林"><span class="profile__name-live" aria-hidden="true"><span id="typed-name">李渝林</span><i class="profile__name-caret" id="name-caret" aria-hidden="true"></i></span></h1>
+        <p class="profile__latin" id="profile-latin" aria-label="李渝林，Li Yulin">
+          <span>LI</span>
+          <span>YULIN</span>
+        </p>
+      </div>
+
+      <!-- 中文星图名称 + 月份切换器，占据原先分隔线的位置，不增加卡片高度 -->
+      <div class="profile__constellation">
+        <span class="profile__constellation-name" data-copy="constellationTitle">水瓶座星图</span>
+        <label class="zodiac-switcher" translate="no">
+          <span class="zodiac-switcher__label" data-copy="zodiacSwitchLabel">切换</span>
+          <span class="zodiac-switcher__control">
+            <select id="zodiac-select" class="zodiac-switcher__select" aria-label="切换星座图">
+              <option value="2">2月 · 水瓶座</option>
+            </select>
+            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.2 6 7.7 9.5 4.2"/></svg>
+          </span>
+        </label>
+      </div>
+
+      <p class="profile__role">
+        <span data-copy="roleA">独立设计师</span>
+        <i aria-hidden="true"></i>
+        <span data-copy="roleB">创意开发者</span>
+      </p>
+
+      <p
+        class="intro is-waiting"
+        id="intro"
+        aria-label="把复杂的技术，做成安静、顺手、能长久使用的数字产品。"
+        data-typing="true"
+      >
+        <span class="intro__prompt" aria-hidden="true">›</span>
+        <span class="intro__stack">
+          <span class="intro__ghost" aria-hidden="true" data-copy="intro">把复杂的技术，做成安静、顺手、能长久使用的数字产品。</span>
+          <span class="intro__live" aria-hidden="true"><span id="typed">把复杂的技术，做成安静、顺手、能长久使用的数字产品。</span><i class="intro__caret" id="intro-caret"></i></span>
+        </span>
+      </p>
+
+      <div class="profile__footer">
+        <span class="status"><i aria-hidden="true"></i><span data-copy="status">2027 Q1 · 档期开放</span></span>
+        <span class="profile__folio" data-copy="folio">FIELD 01 / 144</span>
+      </div>
+    </section>
+
+    <nav class="portals" aria-label="继续了解">
+      <p class="portals__label"><span data-copy="exploreZh">继续观测</span> <span data-copy="exploreEn">/ EXPLORE</span></p>
+
+      <a class="portal portal--work glass" href="#works" data-panel="works" aria-haspopup="dialog" aria-controls="panel">
+        <span class="portal__index" aria-hidden="true" data-copy="portals.works.index">01</span>
+        <span class="portal__body">
+          <span class="portal__title" data-copy="portals.works.title">作品</span>
+          <span class="portal__en" data-copy="portals.works.en">Selected work</span>
+          <span class="portal__desc" data-copy="portals.works.desc">三件近期作品，从设想到上线</span>
+        </span>
+        <span class="portal__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
+        </span>
+      </a>
+
+      <a class="portal portal--notes glass" href="#notes" data-panel="notes" aria-haspopup="dialog" aria-controls="panel">
+        <span class="portal__index" aria-hidden="true" data-copy="portals.notes.index">02</span>
+        <span class="portal__body">
+          <span class="portal__title" data-copy="portals.notes.title">手记</span>
+          <span class="portal__en" data-copy="portals.notes.en">Field notes</span>
+          <span class="portal__desc" data-copy="portals.notes.desc">关于设计、工具与耐心的三则短记</span>
+        </span>
+        <span class="portal__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
+        </span>
+      </a>
+
+      <a class="portal portal--signal glass" href="#signal" data-panel="signal" aria-haspopup="dialog" aria-controls="panel">
+        <span class="portal__index" aria-hidden="true" data-copy="portals.signal.index">03</span>
+        <span class="portal__body">
+          <span class="portal__title" data-copy="portals.signal.title">来信</span>
+          <span class="portal__en" data-copy="portals.signal.en">Send a signal</span>
+          <span class="portal__desc" data-copy="portals.signal.desc">聊聊产品、合作，或一颗好奇的种子</span>
+        </span>
+        <span class="portal__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
+        </span>
+      </a>
+    </nav>
+
+    <div class="controls">
+      <p class="hint hint--desktop" id="hint-desktop"><span>拖动旋转</span> <span>·</span> <span>滚轮缩放</span> <span>·</span> <span>双击复位</span></p>
+      <p class="hint hint--touch" id="hint-touch"><span>横向拖动旋转</span> <span>·</span> <span>上下滑动浏览</span></p>
+      <a class="reset-link" id="reset-view" href="#reset" aria-label="复位星图视角">
+        <span data-copy="resetLabel">复位视角</span>
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 6.4A5.2 5.2 0 1 1 4 11.5M3.2 3.2v3.2H6.4"/></svg>
+      </a>
+    </div>
+
+    <!-- 备案与版权信息不写在这里：整行由 js/content.js 的 filing 数组生成（见 app.js 的 renderFiling）。 -->
+    <footer class="filing" id="filing" aria-label="备案与版权信息"></footer>
+
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </main>
+
+  <dialog class="panel" id="panel" aria-labelledby="panel-title">
+    <div class="panel__surface">
+      <header class="panel__head">
+        <p class="panel__kicker" id="panel-kicker">FIELD LOG</p>
+        <a class="panel__close" href="#close" data-close aria-label="关闭面板">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </a>
+      </header>
+      <div class="panel__content">
+        <h2 class="panel__title" id="panel-title"></h2>
+        <p class="panel__deck" id="panel-deck"></p>
+        <div id="panel-body"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <style>
+      .intro__caret { display: none; }
+      .portal { pointer-events: none; }
+    </style>
+  </noscript>
+
+  <!-- 数据与文案是普通的 JS 对象，直接编辑即可；app.js 只负责渲染和交互。 -->
+  <script src="js/constellations.js" defer></script>
+  <script src="js/content.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Current zodiac name + month switcher
+   Sits inside the translucent profile card so it is always visible in every
+   layout and never overlaps the rotating star chart or the glass portals.
+   ========================================================================== */
+
+.profile__constellation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  /* Occupies the same vertical slot as the old decorative rule:
+     old total = top rule margin + 1px line + bottom rule margin;
+     new total = 30px row + these compensating margins. */
+  min-height: 30px;
+  margin:
+    max(0px, calc(clamp(18px, 1.8vw, 26px) - 20px))
+    0
+    max(0px, calc(clamp(12px, 1.15vw, 17px) - 10px));
+}
+
+.profile__constellation-name {
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: var(--fs-2);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.zodiac-switcher {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 2px 7px 2px 9px;
+  border: 1px solid rgb(var(--el-rgb) / 24%);
+  border-radius: 999px;
+  background: rgb(var(--el-rgb) / 7%);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: none;
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.zodiac-switcher:hover {
+  border-color: rgb(var(--el-rgb) / 50%);
+  background: rgb(var(--el-rgb) / 13%);
+}
+
+.zodiac-switcher:focus-within {
+  outline: 2px solid var(--el-soft);
+  outline-offset: 3px;
+}
+
+.zodiac-switcher__label {
+  color: color-mix(in srgb, var(--c-fog) 72%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.zodiac-switcher__control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.zodiac-switcher__select {
+  -webkit-appearance: none;
+  appearance: none;
+  max-width: 11em;
+  margin: 0;
+  padding: 0 13px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper-bright);
+  font-family: var(--font-sans);
+  font-size: var(--fs-1);
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.zodiac-switcher__select:focus {
+  outline: none;
+}
+
+.zodiac-switcher__select option {
+  background-color: #0d1826;
+  color: #eef3f8;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.zodiac-switcher__control svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+  color: var(--el);
+}
+
+/* The design's narrow tablet card gets a tighter, but still 12px-minimum,
+   name row so the Chinese name and the switcher stay on one line. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .profile__constellation-name {
+    letter-spacing: 0.1em;
+  }
+
+  .zodiac-switcher {
+    gap: 4px;
+    padding-right: 6px;
+    padding-left: 7px;
+  }
+}
+
+@media (max-width: 767px) {
+  .profile__constellation {
+    min-height: 27px;
+    margin: 0 0 2px;
+  }
+
+  /* On touch screens the whole pill IS the native select: no label, chevron
+     overlay or pseudo hit-area sits between the finger and <select>. This
+     makes a tap open the native month picker immediately. 16px avoids iOS
+     Safari zooming the page on focus. */
+  .zodiac-switcher {
+    height: 27px;
+    min-height: 27px;
+    gap: 0;
+    padding: 0 3px 0 0;
+    overflow: visible;
+  }
+
+  .zodiac-switcher__label {
+    display: none;
+  }
+
+  .zodiac-switcher__control {
+    flex: 1 1 auto;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .zodiac-switcher__select {
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+    line-height: 1.2;
+    padding: 0 20px 0 11px;
+  }
+
+  .zodiac-switcher__control svg {
+    right: 6px;
+  }
+}

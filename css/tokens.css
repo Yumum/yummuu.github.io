@@ -1,0 +1,182 @@
+/* 设计变量起手模板：复制到设计目录，按品牌改。每屏 <link rel="stylesheet" href="tokens.css"> */
+/* dsh-fonts: noto-serif-sc noto-sans-sc | 设计台字体库（SIL OFL 1.1，免费可商用），文件在 dsh-fonts/。 */
+@font-face { font-family: "Noto Serif SC"; src: url("../fonts/noto-serif-sc.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Noto Sans SC"; src: url("../fonts/noto-sans-sc.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* /dsh-fonts */
+:root {
+  /* 颜色：按角色定义（换主题只改这里） */
+  --color-bg: oklch(98.5% 0.006 85);          /* 页面背景（带一点主色色相的暖白） */
+  --color-surface: oklch(100% 0 0);           /* 卡片、弹层 */
+  --color-surface-2: oklch(96% 0.01 85);      /* 次一级表面、分组背景 */
+  --color-text: oklch(22% 0.02 60);           /* 正文 */
+  --color-muted: oklch(50% 0.02 60);          /* 次要文字（别再浅了，保证 4.5:1） */
+  --color-line: oklch(91% 0.01 85);           /* 边框、分割线 */
+  --color-primary: oklch(55% 0.15 45);        /* 主色：关键按钮、选中态（配白字 5:1，按钮上的小字也够清楚） */
+  --color-primary-ink: oklch(99% 0 0);        /* 主色上的文字 */
+  --color-accent: oklch(70% 0.12 160);        /* 点睛色，少用 */
+  --color-success: oklch(62% 0.14 150);
+  --color-warning: oklch(75% 0.15 75);
+  --color-danger: oklch(58% 0.2 25);
+  --color-primary-soft: color-mix(in oklch, var(--color-primary) 11%, transparent);  /* 主色浅染底：标签、图标底、选中行 */
+  --color-line-subtle: oklch(30% 0.02 60 / 0.07);  /* 若有若无的细边、分组里的分隔线 */
+
+  /* 字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 字号阶梯（1.25） */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
+  --text-4xl: 56px;
+
+  /* 间距（4 / 8 的倍数） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* 阴影：贴地的小影 + 大模糊的环境影两层，低透明度、带一点主色调 */
+  --shadow-sm: 0 1px 2px oklch(30% 0.03 60 / 0.06), 0 2px 6px oklch(30% 0.03 60 / 0.05);
+  --shadow-md: 0 4px 12px oklch(30% 0.03 60 / 0.08), 0 12px 32px oklch(30% 0.03 60 / 0.08);
+  --shadow-lg: 0 2px 6px oklch(30% 0.03 60 / 0.06), 0 24px 56px -12px oklch(30% 0.03 60 / 0.22);  /* 弹层、底部弹窗 */
+  --highlight: inset 0 1px 0 oklch(100% 0 0 / 0.5);  /* 表面顶部一道微光，配卡片阴影用 */
+
+  /* 动效三档：按下 / 切换 / 弹层（见 references/craft.md「动效与手感」） */
+  --dur-fast: 120ms;                            /* 按下、松手 */
+  --dur: 200ms;                                 /* 标签、开关、展开收起 */
+  --dur-sheet: 320ms;                           /* 底部弹窗、对话框、下拉 */
+  --ease: cubic-bezier(.22, 1, .36, 1);         /* 切换：快起慢停 */
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);   /* 弹层：像 iOS 抽屉 */
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1); /* 小东西的轻回弹：开关圆点、点赞；大卡片别用 */
+}
+
+/* 深色版：<html data-theme="dark">。网页要跟随系统时，把选择器换成 @media (prefers-color-scheme: dark) { :root { … } } */
+[data-theme="dark"] {
+  --color-bg: oklch(18% 0.01 60);
+  --color-surface: oklch(22% 0.012 60);
+  --color-surface-2: oklch(26% 0.012 60);
+  --color-text: oklch(95% 0.005 85);
+  --color-muted: oklch(72% 0.01 85);
+  --color-line: oklch(32% 0.012 60);
+  --color-line-subtle: oklch(100% 0 0 / 0.08);  /* 深色用白色细边 */
+  --color-primary-soft: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.3);
+  --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.28), 0 12px 32px oklch(0% 0 0 / 0.3);
+  --shadow-lg: 0 2px 6px oklch(0% 0 0 / 0.3), 0 24px 56px -12px oklch(0% 0 0 / 0.55);
+  --highlight: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-sheet: 0ms; }
+}
+
+/* ==========================================================================
+   Aquarius brand tokens — ink blue-black, cool glass, warm starlight.
+   Channel triples are consumed as rgb(var(--rgb-x) / alpha) in styles.css.
+   ========================================================================== */
+:root {
+  --ink: #04070d;
+  --ink-deep: #03060c;
+  --ink-mid: #04080f;
+  --ink-top: #060b14;
+  --ink-2: #070d17;
+  --text: #f2efe8;
+  --paper: #f3f0e9;
+  --paper-bright: #fbf7ef;
+  --paper-warm: #f5e8d5;
+  --warm-white: #fffaf2;
+  --ice: #b9e1ec;
+  --ice-bright: #e4f5fb;
+  --warm: #efc99b;
+  --warm-bright: #ffe4ba;
+  --mint: #a6d8c5;
+
+  --rgb-line: 205 226 246;
+  --rgb-sky: 186 221 241;
+  --rgb-mist: 228 238 247;
+  --rgb-fog: 196 216 233;
+  --rgb-slate: 170 197 220;
+  --rgb-ice: 185 225 236;
+  --rgb-warm: 239 201 155;
+  --rgb-warm-hi: 255 225 183;
+  --rgb-mint: 166 216 197;
+  --rgb-warm-line: 229 205 170;
+  --rgb-warm-mist: 190 158 118;
+  --rgb-teal: 57 103 132;
+  --rgb-deep: 26 49 73;
+  --rgb-steel: 49 101 125;
+  --rgb-night: 22 39 62;
+  --rgb-cloud: 108 152 181;
+  --rgb-dusk: 48 86 116;
+  --rgb-wave: 14 28 46;
+  --rgb-glass: 23 37 56;
+  --rgb-glass-2: 11 20 34;
+  --rgb-panel: 15 26 42;
+  --rgb-panel-2: 7 13 23;
+  --rgb-panel-3: 4 8 15;
+  --rgb-white: 255 255 255;
+  --rgb-void: 2 5 10;
+  --rgb-black: 0 0 0;
+
+  /* Solid companions used with color-mix() for local alpha variants. */
+  --c-line: rgb(var(--rgb-line));
+  --c-sky: rgb(var(--rgb-sky));
+  --c-mist: rgb(var(--rgb-mist));
+  --c-fog: rgb(var(--rgb-fog));
+  --c-slate: rgb(var(--rgb-slate));
+  --c-ice: rgb(var(--rgb-ice));
+  --c-warm: rgb(var(--rgb-warm));
+  --c-warm-hi: rgb(var(--rgb-warm-hi));
+  --c-mint: rgb(var(--rgb-mint));
+  --c-warm-line: rgb(var(--rgb-warm-line));
+  --c-warm-mist: rgb(var(--rgb-warm-mist));
+  --c-teal: rgb(var(--rgb-teal));
+  --c-deep: rgb(var(--rgb-deep));
+  --c-steel: rgb(var(--rgb-steel));
+  --c-night: rgb(var(--rgb-night));
+  --c-cloud: rgb(var(--rgb-cloud));
+  --c-dusk: rgb(var(--rgb-dusk));
+  --c-wave: rgb(var(--rgb-wave));
+  --c-glass: rgb(var(--rgb-glass));
+  --c-glass-2: rgb(var(--rgb-glass-2));
+  --c-panel: rgb(var(--rgb-panel));
+  --c-panel-2: rgb(var(--rgb-panel-2));
+  --c-panel-3: rgb(var(--rgb-panel-3));
+  --c-white: rgb(var(--rgb-white));
+  --c-void: rgb(var(--rgb-void));
+  --c-black: rgb(var(--rgb-black));
+
+  --glass-hi: rgb(var(--rgb-glass) / 70%);
+  --glass-lo: rgb(var(--rgb-panel-2) / 60%);
+  --muted: rgb(var(--rgb-fog) / 70%);
+  --faint: rgb(var(--rgb-slate) / 52%);
+  --line: rgb(var(--rgb-line) / 14%);
+  --line-soft: rgb(var(--rgb-line) / 8.5%);
+  --line-strong: rgb(var(--rgb-line) / 30%);
+
+  --color-bg: var(--ink);
+  --color-surface: var(--ink-2);
+  --color-surface-2: var(--rgb-panel);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--warm);
+  --color-primary-soft: rgb(var(--rgb-warm) / 16%);
+}

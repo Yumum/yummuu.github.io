@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Four-element themes — added on top of the handoff stylesheet.
+   Air keeps the original handoff palette untouched (so month=2 matches the
+   design). Water / Earth / Fire override only colour: atmosphere, map haze,
+   chip accents and the small element badge. Typography, spacing, glass and
+   layout stay exactly as designed.
+   ========================================================================== */
+
+.page[data-element="air"] {
+  --el: #b9e1ec;
+  --el-rgb: 185 225 236;
+  --el-soft: #e4f5fb;
+}
+.page[data-element="water"] {
+  --el: #74c4e8;
+  --el-rgb: 116 196 232;
+  --el-soft: #b8e5f8;
+}
+.page[data-element="earth"] {
+  --el: #b3d091;
+  --el-rgb: 179 208 145;
+  --el-soft: #d9ebc6;
+}
+.page[data-element="fire"] {
+  --el: #f2b078;
+  --el-rgb: 242 176 120;
+  --el-soft: #ffd2a6;
+}
+
+/* Small read-out of the zodiac element beside the archive number. */
+.element-tag {
+  color: var(--el);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ---- Water: deep sea blue ------------------------------------------------ */
+.page[data-element="water"] .atmosphere {
+  background:
+    radial-gradient(54% 58% at 63% 44%, rgb(24 92 148 / 32%) 0%, rgb(9 46 84 / 17%) 34%, transparent 69%),
+    radial-gradient(38% 34% at 86% 7%, rgb(36 111 160 / 17%) 0%, transparent 72%),
+    radial-gradient(46% 60% at 4% 102%, rgb(5 31 65 / 70%) 0%, transparent 72%),
+    linear-gradient(158deg, #04101d 0%, #030c17 48%, #020813 100%);
+}
+.page[data-element="water"] .map-haze {
+  background: radial-gradient(circle, rgb(34 112 168 / 22%) 0%, rgb(13 58 99 / 12%) 29%, transparent 67%);
+}
+.page[data-element="water"] .atmosphere::before {
+  background: linear-gradient(113deg, transparent 30%, rgb(116 196 232 / 5.5%) 41%, rgb(48 130 184 / 4%) 49%, transparent 64%);
+}
+
+/* ---- Earth: moss green --------------------------------------------------- */
+.page[data-element="earth"] .atmosphere {
+  background:
+    radial-gradient(54% 58% at 63% 44%, rgb(76 118 84 / 29%) 0%, rgb(33 62 43 / 15%) 34%, transparent 69%),
+    radial-gradient(38% 34% at 86% 7%, rgb(101 136 86 / 14%) 0%, transparent 72%),
+    radial-gradient(46% 60% at 4% 102%, rgb(16 38 25 / 68%) 0%, transparent 72%),
+    linear-gradient(158deg, #07120b 0%, #050e09 48%, #030a06 100%);
+}
+.page[data-element="earth"] .map-haze {
+  background: radial-gradient(circle, rgb(104 138 98 / 21%) 0%, rgb(48 77 52 / 13%) 29%, transparent 67%);
+}
+.page[data-element="earth"] .atmosphere::before {
+  background: linear-gradient(113deg, transparent 30%, rgb(179 208 145 / 5%) 41%, rgb(97 133 80 / 4%) 49%, transparent 64%);
+}
+
+/* ---- Fire: warm orange --------------------------------------------------- */
+.page[data-element="fire"] .atmosphere {
+  background:
+    radial-gradient(54% 58% at 63% 44%, rgb(170 94 47 / 31%) 0%, rgb(92 48 27 / 15%) 34%, transparent 69%),
+    radial-gradient(38% 34% at 86% 7%, rgb(186 112 61 / 15%) 0%, transparent 72%),
+    radial-gradient(46% 60% at 4% 102%, rgb(66 31 19 / 68%) 0%, transparent 72%),
+    linear-gradient(158deg, #160e0a 0%, #110a07 48%, #0c0604 100%);
+}
+.page[data-element="fire"] .map-haze {
+  background: radial-gradient(circle, rgb(190 116 64 / 22%) 0%, rgb(108 60 38 / 13%) 29%, transparent 67%);
+}
+.page[data-element="fire"] .atmosphere::before {
+  background: linear-gradient(113deg, transparent 30%, rgb(242 176 120 / 5.5%) 41%, rgb(176 110 64 / 4%) 49%, transparent 64%);
+}
+
+/* ---- Accent chrome for non-air elements ---------------------------------- */
+.page:not([data-element="air"]) .eyebrow__mark {
+  background: var(--el);
+  box-shadow: 0 0 10px rgb(var(--el-rgb) / 48%);
+}
+.page:not([data-element="air"]) .portal__index {
+  color: var(--el);
+}
+.page:not([data-element="air"]) .portal__arrow {
+  color: var(--el-soft);
+  border-color: rgb(var(--el-rgb) / 24%);
+  background: rgb(var(--el-rgb) / 5%);
+}
+.page:not([data-element="air"]) .portal:hover .portal__arrow {
+  background: rgb(var(--el-rgb) / 13%);
+}
+.page:not([data-element="air"]) .portal:hover {
+  border-color: rgb(var(--el-rgb) / 34%);
+}
+.page:not([data-element="air"]) .portal:focus-visible {
+  outline-color: var(--el-soft);
+}
+.page:not([data-element="air"]) .reset-link:hover {
+  color: var(--el-soft);
+}

@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Filing line (copyright / ICP / city) — every item is generated from
+   `window.SITE_CONTENT.filing` in js/content.js. Items without `href` are
+   plain text; items with an `href` become subtle, focusable links.
+   ========================================================================== */
+
+.filing__link {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.filing__link:hover {
+  color: var(--paper);
+  border-bottom-color: color-mix(in srgb, var(--c-warm-line) 55%, transparent);
+}
+
+.filing__link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
